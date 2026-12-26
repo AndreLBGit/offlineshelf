@@ -1,8 +1,11 @@
 # Project status
 
-Last updated: 2026-11-02. Update at the end of every work session.
+Last updated: 2026-12-26. Update at the end of every work session.
 
 ## Where we are
+
+Pasted lists count duplicate titles separately from invalid entries, even when the invalid
+entries exceed the report sample limit.
 
 - **M1 Skeleton:** done (PR #1, #9).
 - **M2 Builders:** infrastructure done (PR #10): Wikimedia client (`app/wiki`), shared types
