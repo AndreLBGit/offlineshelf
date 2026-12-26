@@ -54,7 +54,6 @@ def _case_sensitive(source: WikiSource) -> bool:
 def _articles_for_titles(
     source: WikiSource, titles: Sequence[str], report: dict[str, Any], limits: Limits
 ) -> Iterator[Page]:
-    """Look titles up and yield each main-namespace page once, in the order asked for."""
     seen: set[int] = set()
     for group in chunked(titles, LOOKUP_GROUP):
         found = lookup(source, group)
@@ -173,8 +172,6 @@ def wikidata(source: WikiSource, params: Mapping[str, object], limits: Limits) -
 
 
 def _item_id(row: Mapping[str, str]) -> str | None:
-    """The item a result row is about: the ?item variable if the query has one, otherwise the
-    first variable that holds a Wikidata entity."""
     preferred = [row["item"]] if "item" in row else []
     for value in [*preferred, *row.values()]:
         match = WIKIDATA_ITEM.match(value)
